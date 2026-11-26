@@ -21,7 +21,7 @@ Funciona **sin conexión a internet** y se instala como **PWA** en escritorio y 
 
 <br>
 
-<img src="screen-tablero.jpg" alt="Tablero de corcho de Chincheta con post-its de colores, eventos próximos en la barra superior y una nota de enlaces fijada en el panel derecho" width="900">
+<img src="docs/screen-tablero.jpg" alt="Tablero de corcho de Chincheta con post-its de colores, eventos próximos en la barra superior y una nota de enlaces fijada en el panel derecho" width="900">
 
 <sub>El tablero con varios post-its, los próximos eventos arriba y una nota fijada en el panel derecho.</sub>
 
@@ -67,7 +67,7 @@ Funciona **sin conexión a internet** y se instala como **PWA** en escritorio y 
 
 | 💛 Nota con imagen | 💚 Dibujo a mano alzada |
 | :---: | :---: |
-| <img src="nota.jpg" alt="Ventana de una nota amarilla con una imagen, un enlace de imagen y texto" height="380"> | <img src="nota-dibujo.jpg" alt="Ventana de un dibujo con paleta de colores, grosores, goma, deshacer y borrar todo" height="380"> |
+| <img src="docs/nota.jpg" alt="Ventana de una nota amarilla con una imagen, un enlace de imagen y texto" height="380"> | <img src="docs/nota-dibujo.jpg" alt="Ventana de un dibujo con paleta de colores, grosores, goma, deshacer y borrar todo" height="380"> |
 
 </div>
 
@@ -114,7 +114,7 @@ Desde el botón **Alertas** (borde naranja) puedes alternar entre **Ver alertas*
 | Preferencias de la barra superior | `localStorage` | `chincheta:ui:v1` |
 | Imágenes locales y dibujos | `IndexedDB` | BD `chincheta-imagenes`, almacén `imagenes` |
 | Idioma seleccionado | `localStorage` | `chincheta:lang` |
-| Caché sin conexión (PWA) | Caché del Service Worker | `chincheta-v13` (ver `sw.js`) |
+| Caché sin conexión (PWA) | Caché del Service Worker | `chincheta-v14` (ver `sw.js`) |
 
 Ten en cuenta en el día a día:
 
@@ -142,8 +142,43 @@ Desde el menú `☰` puedes cambiar entre **Español**, **English** y **中文**
 
 ## 📂 Estructura del proyecto
 
-| Archivo / Carpeta | Descripción |
-| :--- | :--- |
+```text
+Chincheta/
+├── index.html              Estructura de la página y modales
+├── manifest.json           Metadatos de la PWA
+├── sw.js                   Service Worker (caché sin conexión; debe estar en la raíz)
+├── miniatura-chincheta.jpg Vista previa al compartir el enlace (Open Graph)
+├── icons/                  Iconos de la aplicación
+├── css/
+│   └── styles.css          Estilos (corcho, post-its, calendario, diseño adaptable)
+├── docs/                   Capturas del README (no las usa la app)
+└── js/
+    ├── app.js              Arranque: init(), idioma, instalación, service worker
+    ├── core/               Base compartida
+    │   ├── config.js       Constantes, tipos de nota y nombres de fecha
+    │   ├── utils.js        Utilidades, fechas y avisos (toast)
+    │   ├── state.js        Estado, validación, carga y guardado
+    │   └── images.js       Imágenes locales en IndexedDB
+    ├── features/           Funciones de la app
+    │   ├── board.js        Tablero: renderizado, arrastre y redimensionado
+    │   ├── item-sheet.js   Ventana de edición de notas, tareas e imágenes
+    │   ├── calendar.js     Calendario, eventos y barra superior
+    │   ├── backup.js       Guardar y cargar respaldos
+    │   ├── alerts.js       Alertas, cuentas atrás, notificaciones y sonido
+    │   ├── dock.js         Panel lateral de nota fijada
+    │   ├── notes.js        Listado de notas y filtros
+    │   ├── links.js        Tarjetas de enlaces
+    │   ├── draw.js         Herramienta de dibujo
+    │   ├── search.js       Buscador global
+    │   └── tools.js        Menú, creación de notas y plegado de barra
+    ├── i18n/               i18n.js (`t()`, formatos) + es.js, en.js, zh.js
+    └── lib/
+        └── lucide.js       Iconos [Lucide](https://lucide.dev) incluidos en local
+```
+
+> El proyecto usa scripts clásicos (sin módulos ni compilación): el **orden** de los `<script>` en `index.html` importa y se repite en la lista de `sw.js`.
+
+--- | :--- |
 | `index.html` | Estructura principal de la página y modales |
 | `styles.css` | Estilos visuales (corcho, post-its, calendario, diseño adaptable) |
 | `app.js` | Lógica principal de la aplicación y el tablero |

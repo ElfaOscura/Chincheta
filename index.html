@@ -20,7 +20,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
@@ -131,7 +131,7 @@
     </aside>
   </div>
 
-  <!-- Post-it abierto (se llena desde app.js) -->
+  <!-- Post-it abierto (se llena desde js/features/item-sheet.js) -->
   <dialog id="item-dialog" class="modal"></dialog>
 
   <!-- Agregar imagen -->
@@ -332,19 +332,27 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <!-- Los módulos van antes de app.js, que es el que arranca todo -->
-  <script src="i18n.js" defer></script>
-  <script src="i18n/es.js" defer></script>
-  <script src="i18n/en.js" defer></script>
-  <script src="i18n/zh.js" defer></script>
-  <script src="lucide.js" defer></script>
-  <script src="links.js" defer></script>
-  <script src="draw.js" defer></script>
-  <script src="search.js" defer></script>
-  <script src="tools.js" defer></script>
-  <script src="dock.js" defer></script>
-  <script src="notes.js" defer></script>
-  <script src="alerts.js" defer></script>
-  <script src="app.js" defer></script>
+  <!-- El orden importa: i18n → librería → funciones → núcleo → módulos del tablero → app.js (arranca todo) -->
+  <script src="js/i18n/i18n.js" defer></script>
+  <script src="js/i18n/es.js" defer></script>
+  <script src="js/i18n/en.js" defer></script>
+  <script src="js/i18n/zh.js" defer></script>
+  <script src="js/lib/lucide.js" defer></script>
+  <script src="js/features/links.js" defer></script>
+  <script src="js/features/draw.js" defer></script>
+  <script src="js/features/search.js" defer></script>
+  <script src="js/features/tools.js" defer></script>
+  <script src="js/features/dock.js" defer></script>
+  <script src="js/features/notes.js" defer></script>
+  <script src="js/features/alerts.js" defer></script>
+  <script src="js/core/config.js" defer></script>
+  <script src="js/core/utils.js" defer></script>
+  <script src="js/core/state.js" defer></script>
+  <script src="js/core/images.js" defer></script>
+  <script src="js/features/board.js" defer></script>
+  <script src="js/features/item-sheet.js" defer></script>
+  <script src="js/features/calendar.js" defer></script>
+  <script src="js/features/backup.js" defer></script>
+  <script src="js/app.js" defer></script>
 </body>
 </html>
