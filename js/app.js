@@ -73,6 +73,7 @@ async function init() {
   renderAll();
   refreshFoldLabel(); // el texto de la flechita depende del idioma
   setupAlerts();
+  setupSync();
   navigator.storage?.persist?.().catch(() => {}); // pide que el navegador no borre los datos solo
 }
 

@@ -36,6 +36,7 @@ Funciona **sin conexión a internet** y se instala como **PWA** en escritorio y 
 * [🔒 Dónde se guardan tus datos](#-dónde-se-guardan-tus-datos)
 * [💾 Copias de seguridad](#-copias-de-seguridad)
 * [🌐 Idiomas](#-idiomas)
+* [🔌 API para otros proyectos](#-api-para-otros-proyectos)
 * [📂 Estructura del proyecto](#-estructura-del-proyecto)
 * [☕ Apoyar el proyecto](#-apoyar-el-proyecto)
 
@@ -114,7 +115,7 @@ Desde el botón **Alertas** (borde naranja) puedes alternar entre **Ver alertas*
 | Preferencias de la barra superior | `localStorage` | `chincheta:ui:v1` |
 | Imágenes locales y dibujos | `IndexedDB` | BD `chincheta-imagenes`, almacén `imagenes` |
 | Idioma seleccionado | `localStorage` | `chincheta:lang` |
-| Caché sin conexión (PWA) | Caché del Service Worker | `chincheta-v14` (ver `sw.js`) |
+| Caché sin conexión (PWA) | Caché del Service Worker | `chincheta-v15` (ver `sw.js`) |
 
 Ten en cuenta en el día a día:
 
@@ -140,6 +141,19 @@ Desde el menú `☰` puedes cambiar entre **Español**, **English** y **中文**
 
 ---
 
+## 🔌 API para otros proyectos
+
+Otro proyecto alojado en el mismo origen (`elfaoscura.github.io`) puede leer y crear notas, tareas, enlaces, alertas y eventos con un solo script:
+
+```html
+<script src="/Chincheta/js/api/chincheta-api.js"></script>
+<script>ChinchetaAPI.addNote({ title: 'Hola', body: 'Creada desde otro proyecto' });</script>
+```
+
+Chincheta se actualiza sola si está abierta. Todas las funciones están en [docs/API.md](docs/API.md).
+
+---
+
 ## 📂 Estructura del proyecto
 
 ```text
@@ -151,7 +165,7 @@ Chincheta/
 ├── icons/                  Iconos de la aplicación
 ├── css/
 │   └── styles.css          Estilos (corcho, post-its, calendario, diseño adaptable)
-├── docs/                   Capturas del README (no las usa la app)
+├── docs/                   Capturas del README y API.md (no las usa la app)
 └── js/
     ├── app.js              Arranque: init(), idioma, instalación, service worker
     ├── core/               Base compartida
@@ -164,6 +178,7 @@ Chincheta/
     │   ├── item-sheet.js   Ventana de edición de notas, tareas e imágenes
     │   ├── calendar.js     Calendario, eventos y barra superior
     │   ├── backup.js       Guardar y cargar respaldos
+    │   ├── sync.js         Recarga los datos si otra pestaña o proyecto los cambia
     │   ├── alerts.js       Alertas, cuentas atrás, notificaciones y sonido
     │   ├── dock.js         Panel lateral de nota fijada
     │   ├── notes.js        Listado de notas y filtros
@@ -171,6 +186,8 @@ Chincheta/
     │   ├── draw.js         Herramienta de dibujo
     │   ├── search.js       Buscador global
     │   └── tools.js        Menú, creación de notas y plegado de barra
+    ├── api/
+    │   └── chincheta-api.js  API para que otro proyecto del mismo origen use tus datos
     ├── i18n/               i18n.js (`t()`, formatos) + es.js, en.js, zh.js
     └── lib/
         └── lucide.js       Iconos [Lucide](https://lucide.dev) incluidos en local
