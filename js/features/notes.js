@@ -47,8 +47,7 @@ function noteSummary(it) {
     return p.total ? t('tasks.progress', { done: p.done, total: p.total }) : t('notes.noTasks');
   }
   if (it.type === 'links') return it.links.length ? tn('notes.links', it.links.length) : t('notes.noLinks');
-  if (it.type === 'note') return (it.body || '').trim().replace(/\s+/g, ' ').slice(0, 80);
-  if (it.type === 'alert') return (it.body || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+  if (it.type === 'note' || it.type === 'alert') return (it.body || '').trim().replace(/\s+/g, ' ').slice(0, 80);
   return '';
 }
 
@@ -70,9 +69,10 @@ function renderNotesList() {
   );
 
   const pinnedId = state.settings.dockId;
+  const byName = (a, b) => itemLabel(a).localeCompare(itemLabel(b), locale(), { sensitivity: 'base' }); // según el idioma activo
   const rows = state.items
     .filter((it) => (notesType === 'all' || it.type === notesType) && (!terms.length || partsMatch(itemParts(it), terms)))
-    .sort((a, b) => (b.id === pinnedId) - (a.id === pinnedId) || itemLabel(a).localeCompare(itemLabel(b), 'es', { sensitivity: 'base' }));
+    .sort((a, b) => (b.id === pinnedId) - (a.id === pinnedId) || byName(a, b));
 
   const total = state.items.length;
   document.getElementById('notes-count').textContent = rows.length === total

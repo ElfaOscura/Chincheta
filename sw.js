@@ -2,7 +2,7 @@
    Estrategia: responde al instante desde la copia guardada y, en segundo plano,
    la actualiza. Si cambias los archivos, los verás en la siguiente apertura.
    Si algún día algo no se actualiza, sube el número de CACHE (v1 -> v2). */
-const CACHE = 'chincheta-v15';
+const CACHE = 'chincheta-v16';
 const ASSETS = [
   './',
   './index.html',

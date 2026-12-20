@@ -401,6 +401,39 @@ dialog.modal::backdrop { background: rgba(30,16,6,.6); -webkit-backdrop-filter: 
   padding: 1.125rem 1.5rem 1.25rem;
   font-family: var(--font-hand);
 }
+/* ---------- Scrollbar personalizada ----------
+   Se aplica a todo lo que se desplaza dentro de una nota o ventana: el cuerpo de la ventana
+   (.sheet), el panel fijado, el texto de las notas (.lined) y las listas con scroll propio.
+   El color sale de `currentColor`, así que cada post-it tiene un scrollbar del tono de su tinta
+   (rosado oscuro en tareas, marrón en notas amarillas, azul marino en enlaces…).
+   Solo con ratón: en pantallas táctiles se deja el scrollbar nativo, que ya es fino y se oculta solo. */
+:is(.sheet, .dock-body, .lined, .day-events, .alert-rows, .search-results) {
+  overscroll-behavior: contain; /* al llegar al final, el scroll no "salta" al tablero ni a la página de atrás */
+}
+@media (hover: hover) and (pointer: fine) {
+  /* Chrome, Edge, Safari: pista invisible, pulgar redondeado con margen y que se oscurece al pasar el cursor */
+  @supports selector(::-webkit-scrollbar) {
+    :is(.sheet, .dock-body, .lined, .day-events, .alert-rows, .search-results)::-webkit-scrollbar { width: .75rem; height: .75rem; }
+    :is(.sheet, .dock-body, .lined, .day-events, .alert-rows, .search-results)::-webkit-scrollbar-track,
+    :is(.sheet, .dock-body, .lined, .day-events, .alert-rows, .search-results)::-webkit-scrollbar-corner { background: transparent; }
+    :is(.sheet, .dock-body, .lined, .day-events, .alert-rows, .search-results)::-webkit-scrollbar-thumb {
+      border: .2rem solid transparent; border-radius: 999px; background-clip: padding-box;
+      background-color: color-mix(in srgb, currentColor 30%, transparent);
+    }
+    :is(.sheet, .dock-body, .lined, .day-events, .alert-rows, .search-results)::-webkit-scrollbar-thumb:hover,
+    :is(.sheet, .dock-body, .lined, .day-events, .alert-rows, .search-results)::-webkit-scrollbar-thumb:active {
+      background-color: color-mix(in srgb, currentColor 55%, transparent);
+    }
+  }
+  /* Firefox: solo admite color y grosor (no se puede redondear ni cambiar al pasar el cursor sobre el pulgar) */
+  @supports not selector(::-webkit-scrollbar) {
+    :is(.sheet, .dock-body, .lined, .day-events, .alert-rows, .search-results) {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, currentColor 35%, transparent) transparent;
+    }
+  }
+}
+
 .sheet-top { display: flex; align-items: center; justify-content: space-between; gap: 0.625rem; margin-bottom: 0.5rem; }
 .kind { font: 600 .85rem var(--font-ui); opacity: .7; }
 .dlg-title { margin: 0; font: 700 1.4rem var(--font-hand); }

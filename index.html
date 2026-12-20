@@ -332,7 +332,9 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <!-- El orden importa: i18n → librería → funciones → núcleo → módulos del tablero → app.js (arranca todo) -->
+  <!-- El orden importa (scripts clásicos que comparten el ámbito global): i18n → iconos → módulos con constantes
+       que usa el núcleo (dock.js define DOCK_W, que state.js lee al cargar) → núcleo → resto del tablero → app.js (arranca todo).
+       Si añades o mueves un archivo, repite el mismo orden en la lista ASSETS de sw.js. -->
   <script src="js/i18n/i18n.js" defer></script>
   <script src="js/i18n/es.js" defer></script>
   <script src="js/i18n/en.js" defer></script>

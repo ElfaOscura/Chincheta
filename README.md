@@ -115,7 +115,7 @@ Desde el botón **Alertas** (borde naranja) puedes alternar entre **Ver alertas*
 | Preferencias de la barra superior | `localStorage` | `chincheta:ui:v1` |
 | Imágenes locales y dibujos | `IndexedDB` | BD `chincheta-imagenes`, almacén `imagenes` |
 | Idioma seleccionado | `localStorage` | `chincheta:lang` |
-| Caché sin conexión (PWA) | Caché del Service Worker | `chincheta-v15` (ver `sw.js`) |
+| Caché sin conexión (PWA) | Caché del Service Worker | `chincheta-v16` (ver `sw.js`) |
 
 Ten en cuenta en el día a día:
 
@@ -194,26 +194,6 @@ Chincheta/
 ```
 
 > El proyecto usa scripts clásicos (sin módulos ni compilación): el **orden** de los `<script>` en `index.html` importa y se repite en la lista de `sw.js`.
-
---- | :--- |
-| `index.html` | Estructura principal de la página y modales |
-| `styles.css` | Estilos visuales (corcho, post-its, calendario, diseño adaptable) |
-| `app.js` | Lógica principal de la aplicación y el tablero |
-| `alerts.js` | Gestión de alertas, cuentas atrás, notificaciones y sonido |
-| `dock.js` | Panel lateral de nota fijada |
-| `notes.js` | Vista y filtros del listado de notas |
-| `i18n.js` | Gestión de idiomas (`t()`), formatos de fecha y textos base |
-| `i18n/es.js`, `i18n/en.js`, `i18n/zh.js` | Diccionarios de traducción (español, inglés y chino) |
-| `draw.js` | Herramienta de dibujo en post-its |
-| `links.js` | Generación y vista previa de tarjetas de enlaces |
-| `search.js` | Buscador global en vivo |
-| `lucide.js` | Iconos [Lucide](https://lucide.dev) a color incluidos en local para funcionar sin conexión |
-| `tools.js` | Menú principal, creación de notas, submenú de alertas y plegado de barra |
-| `manifest.json` | Metadatos de la PWA para instalación |
-| `sw.js` | Service Worker para caché y funcionamiento sin conexión |
-| `icons/` | Iconos de la aplicación |
-| `miniatura-chincheta.jpg` | Imagen de vista previa al compartir el enlace (Open Graph) |
-| `screen-tablero.jpg`, `nota.jpg`, `nota-dibujo.jpg` | Capturas que se muestran en este README (no las usa la app) |
 
 ---
 
